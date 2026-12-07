@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Англи Хэлний Найз" />
+  <title>Англи Хэлний Найз — Grade 8</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 45%, #fef9c3 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .topbar {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .avatar-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #f59e0b;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .title-wrap { min-width: 0; }
+    .app-title {
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .student-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+    .icon-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:active { background: #e2e8f0; }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .streak { background: #ffedd5; color: #c2410c; }
+    .stars { background: #fef08a; color: #854d0e; }
+    .action-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .switch-user-btn {
+      border: none;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .share-pill-btn {
+      border: none;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+    }
+    .hero-title { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+    .hero-desc { margin: 0 0 16px; color: #64748b; font-size: 14px; line-height: 1.45; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cat-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      background: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-card:hover { border-color: #3b82f6; }
+    .cat-card.grade8-highlight {
+      border-color: #6366f1;
+      background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+      grid-column: 1 / -1;
+    }
+    .cat-emoji { font-size: 28px; margin-bottom: 6px; }
+    .cat-name { font-size: 17px; font-weight: 800; color: #0f172a; }
+    .cat-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+    .modes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .mode-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .grammar-tip {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #0369a1;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: center;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .match-item.selected {
+      border-color: #2563eb;
+      background: #dbeafe;
+      color: #1e3a8a;
+      transform: scale(1.02);
+    }
+    .match-item.matched {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+      opacity: 0.75;
+      cursor: default;
+    }
+    .match-item.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .sentence-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .sentence-text {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 95px;
+      padding: 2px 10px;
+      border-bottom: 3px solid #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
+      border-radius: 6px;
+      margin: 0 4px;
+    }
+    .sentence-hint {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .opt-btn {
+      padding: 13px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: #3b82f6; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .answer-tray {
+      min-height: 64px;
+      background: #f1f5f9;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .word-chip {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .word-chip.in-tray {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .word-chip.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary { background: #16a34a; color: #ffffff; }
+    .btn-blue { background: #2563eb; color: #ffffff; }
+    .btn-soft { background: #f1f5f9; color: #0f172a; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-teal { background: #0d9488; color: #ffffff; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 9px; }
+    .row-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .feedback {
+      margin-top: 10px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 22px;
+      font-size: 15px;
+    }
+
+    .submit-banner {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      text-align: center;
+    }
+    .submit-banner-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #ffffff;
+      font-family: inherit;
+    }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .user-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .word-box {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .word-emoji { font-size: 46px; margin-bottom: 6px; }
+    .word-en { font-size: 26px; font-weight: 900; color: #0f172a; }
+    .word-mn { font-size: 16px; color: #475569; margin-top: 4px; font-weight: 600; }
+
+    .report-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .report-name { font-weight: 800; font-size: 15px; color: #0f172a; }
+    .report-score {
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .report-meta {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .report-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .mini-stat {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 11px;
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: 13px;
+      color: #1e293b;
+      margin-top: 2px;
+    }
+    .qr-box {
+      text-align: center;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+    .qr-box img {
+      width: 164px;
+      height: 164px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="top-row">
+        <div class="brand">
+          <button class="avatar-btn" id="avatarBtn" onclick="openAdminModal()" title="Удирдлагын хэсэг">🎓</button>
+          <div class="title-wrap">
+            <div class="app-title">Англи Хэлний Найз</div>
+            <div class="student-sub" id="studentStatus">Сурагч: Нэрээр нэвтрээгүй</div>
+          </div>
+        </div>
+        <div class="icon-btns">
+          <button class="icon-btn" onclick="goHome()" title="Нүүр">🏠</button>
+          <button class="icon-btn" onclick="speakCurrent()" title="Сонсох">🔊</button>
+          <button class="icon-btn" onclick="openAdminModal()" title="Удирдлага">⚙️</button>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="badges">
+          <span class="badge streak" id="streakBadge">🔥 0</span>
+          <span class="badge stars" id="starsBadge">⭐ 0 од</span>
+        </div>
+        <div class="action-pills">
+          <button class="share-pill-btn" onclick="openShareModal()">📤 Багш руу илгээх</button>
+          <button class="switch-user-btn" onclick="openLoginModal()">👤 Нэр солих / Нэвтрэх</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mainView"></div>
+  </div>
+
+  <!-- Сурагчдад илгээх / Дүн хуваалцах цонх -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">📤 Багш руу дүн илгээх & Хуваалцах</h3>
+        <button class="icon-btn" onclick="closeModal('shareModal')">✕</button>
+      </div>
+
+      <div class="field">
+        <label>1. Миний дүнгийн тайлан (Багш руу хуулж илгээх)</label>
+        <textarea id="myReportText" rows="6" readonly></textarea>
+        <div class="row-actions">
+          <button class="btn btn-primary" onclick="copyMyReport()">📋 Миний дүнг хуулах</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>2. Тоглоомын холбоос (Бусад сурагчдад илгээх)</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="shareLinkInput" readonly />
+          <button class="btn btn-blue btn-sm" onclick="copyShareLink()">Хуулах</button>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:8px;">📱 Утсаар уншуулах QR код</div>
+        <img id="qrCodeImg" alt="QR Code" />
+      </div>
+      <div class="feedback" id="shareFeedback"></div>
+    </div>
+  </div>
+
+  <!-- Сурагчийн нэрээр нэвтрэх цонх -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">👤 Сурагчийн нэрээр нэвтрэх</h3>
+        <button class="icon-btn" onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <p class="hero-desc">Өөрийн нэр, ангийг бичиж орно уу. Даалгавар хийсний дараа дүнгээ багш руу илгээж болно.</p>
+      <div class="field">
+        <label>Сурагчийн нэр (Анги, нэр)</label>
+        <input type="text" id="studentNameInput" placeholder="Жишээ нь: 8а Тэмүүлэн" onkeydown="if(event.key==='Enter') loginStudent()" />
+      </div>
+      <button class="btn btn-blue" onclick="loginStudent()">Нэвтрэх</button>
+      <div id="savedStudentsWrap" style="margin-top: 14px;"></div>
+    </div>
+  </div>
+
+  <!-- Удирдлагын PIN цонх -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">🔒 Удирдлагын хэсэг</h3>
+        <button class="icon-btn" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>Нууц код оруулна уу</label>
+        <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
+      </div>
+      <button class="btn btn-primary" onclick="verifyPin()">Нэвтрэх</button>
+      <div class="feedback" id="pinFeedback"></div>
+    </div>
+  </div>
+
+  <!-- Удирдлагын хэсэг -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">⚙️ Удирдлагын хэсэг (Багшийн самбар)</h3>
+        <button class="icon-btn" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div class="card" style="padding: 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <h4 style="margin:0;">📊 Тест хийсэн сурагчид</h4>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-blue btn-sm" onclick="copyAllReports()">📋 Бүх тайлан хуулах</button>
+            <button class="btn btn-danger btn-sm" onclick="clearAllStudentReports()">Цэвэрлэх</button>
+          </div>
+        </div>
+        <div style="font-size:12px; color:#64748b; margin-bottom:10px;">
+          * Нэг төхөөрөмж дээр ээлжилж хийсэн сурагчид энд шууд харагдана. Өөр утаснаас хийсэн бол сурагчийн явуулсан тайлангаар харагдана.
+        </div>
+        <div id="adminScoreboard"></div>
+        <div class="feedback" id="adminCopyMsg"></div>
+      </div>
+
+      <div class="card" style="padding: 14px;">
+        <div class="field">
+          <label>🔑 Нууц код солих</label>
+          <input type="password" id="newAdminCodeInput" placeholder="Шинэ нууц код" />
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="changeAdminCode()">Код хадгалах</button>
+        <div class="feedback" id="codeSaveMsg"></div>
+      </div>
+
+      <div class="card" style="padding: 14px;">
+        <div class="field">
+          <label>🖼️ Дүрс зураг солих</label>
+          <input type="file" id="avatarFileInput" accept="image/*" />
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary btn-sm" onclick="saveAvatarImage()">Зураг хадгалах</button>
+          <button class="btn btn-soft btn-sm" onclick="resetAvatarImage()">Энгийн дүрс болгох</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const G8_MUSIC_PHRASES = [
+      { id: "m1", en: "download a playlist", mn: "дууны жагсаалт татах", emoji: "📥" },
+      { id: "m2", en: "go to a live performance", mn: "амьд тоглолт үзэх", emoji: "🎤" },
+      { id: "m3", en: "lip-synch to music videos", mn: "клип дагаж ам барих", emoji: "🎬" },
+      { id: "m4", en: "livestream an event", mn: "үйл явдлыг шууд дамжуулах", emoji: "📡" },
+      { id: "m5", en: "record a track", mn: "дуу бичүүлэх", emoji: "🎧" },
+      { id: "m6", en: "sing along to songs", mn: "дууг дагаж дуулах", emoji: "🎶" },
+      { id: "m7", en: "stream music", mn: "онлайнаар хөгжим сонсох", emoji: "📱" },
+      { id: "m8", en: "write lyrics", mn: "дууны үг бичих", emoji: "✍️" }
+    ];
+
+    const G8_GRAMMAR_MATCH = [
+      { id: "gm1", en: "How many ...?", mn: "Тоологдох нэр үгтэй (асуух)" },
+      { id: "gm2", en: "How much ...?", mn: "Тоологдохгүй нэр үгтэй (асуух)" },
+      { id: "gm3", en: "a few / very few", mn: "Цөөн тооны (тоологдох)" },
+      { id: "gm4", en: "a little / very little", mn: "Бага зэрэг (тоологдохгүй)" },
+      { id: "gm5", en: "some", mn: "Хэдэн / жаахан (батлах өгүүлбэр)" },
+      { id: "gm6", en: "any", mn: "Ямар ч / огт (үгүйсгэх, асуух)" }
+    ];
+
+    const G8_FILL_BLANKS = [
+      {
+        sentence: "I've got ___ ideas for our new music video.",
+        blank: "a lot of",
+        options: ["a lot of", "much", "a little", "any"],
+        hint: "Countable plural (ideas) — батлах өгүүлбэр",
+        speak: "I've got a lot of ideas for our new music video."
+      },
+      {
+        sentence: "___ actors are there in the performance?",
+        blank: "How many",
+        options: ["How many", "How much", "A little", "Any"],
+        hint: "Actors = тоологдох олон тооны нэр үг",
+        speak: "How many actors are there in the performance?"
+      },
+      {
+        sentence: "There aren't ___ actors on the stage today.",
+        blank: "many",
+        options: ["many", "much", "a little", "some"],
+        hint: "Үгүйсгэсэн өгүүлбэр + тоологдох нэр үг (actors)",
+        speak: "There aren't many actors on the stage today."
+      },
+      {
+        sentence: "___ money have we got to record a track?",
+        blank: "How much",
+        options: ["How much", "How many", "A few", "Few"],
+        hint: "Money = тоологдохгүй нэр үг",
+        speak: "How much money have we got to record a track?"
+      },
+      {
+        sentence: "We haven't got ___ money to livestream the event.",
+        blank: "much",
+        options: ["much", "many", "a few", "some"],
+        hint: "Үгүйсгэсэн өгүүлбэр + тоологдохгүй нэр үг (money)",
+        speak: "We haven't got much money to livestream the event."
+      },
+      {
+        sentence: "There are ___ things we need to include in the lyrics.",
+        blank: "some",
+        options: ["some", "any", "much", "a little"],
+        hint: "Батлах өгүүлбэр (things)",
+        speak: "There are some things we need to include in the lyrics."
+      },
+      {
+        sentence: "She hasn't got ___ make-up for the live performance.",
+        blank: "any",
+        options: ["any", "some", "many", "a few"],
+        hint: "Үгүйсгэсэн өгүүлбэр (hasn't got)",
+        speak: "She hasn't got any make-up for the live performance."
+      },
+      {
+        sentence: "I've written down ___ things before we stream music.",
+        blank: "a few",
+        options: ["a few", "a little", "much", "any"],
+        hint: "Things = тоологдох нэр үг (цөөн хэдэн)",
+        speak: "I've written down a few things before we stream music."
+      },
+      {
+        sentence: "We've got very ___ time before the concert starts.",
+        blank: "little",
+        options: ["little", "few", "many", "some"],
+        hint: "Time = тоологдохгүй нэр үг (маш бага)",
+        speak: "We've got very little time before the concert starts."
+      },
+      {
+        sentence: "My friends love to ___ to songs in the car.",
+        blank: "sing along",
+        options: ["sing along", "write lyrics", "download", "livestream"],
+        hint: "Дууг дагаж дуулах",
+        speak: "My friends love to sing along to songs in the car."
+      }
+    ];
+
+    const G8_REORDER_SENTENCES = [
+      { words: ["I've", "got", "a lot of", "ideas."], correct: "I've got a lot of ideas.", mn: "Надад маш олон санаа байна." },
+      { words: ["How", "many", "actors", "are", "there?"], correct: "How many actors are there?", mn: "Тэнд хэдэн жүжигчин байна вэ?" },
+      { words: ["She's", "got", "lots of", "style."], correct: "She's got lots of style.", mn: "Тэр маш их загварлаг (стильтэй)." },
+      { words: ["We", "haven't", "got", "much", "money."], correct: "We haven't got much money.", mn: "Бидэнд тийм ч их мөнгө байхгүй." },
+      { words: ["Have", "you", "got", "any", "ideas?"], correct: "Have you got any ideas?", mn: "Танд ямар нэгэн санаа байна уу?" },
+      { words: ["I", "only", "have", "a little", "make-up."], correct: "I only have a little make-up.", mn: "Надад зөвхөн бага зэрэг нүүрний будаг л байна." },
+      { words: ["We", "like", "to", "go to", "a live performance."], correct: "We like to go to a live performance.", mn: "Бид амьд тоглолт үзэх дуртай." },
+      { words: ["She", "can", "write lyrics", "and", "record a track."], correct: "She can write lyrics and record a track.", mn: "Тэр дууны үг бичиж, дуу бичүүлж чадна." }
+    ];
+
+    const STORAGE_KEYS = {
+      ADMIN_PIN: "angli_naiz_admin_pin_v6",
+      AVATAR: "angli_naiz_avatar_v6",
+      STUDENTS: "angli_naiz_students_v6",
+      CURRENT_STUDENT: "angli_naiz_current_student_v6"
+    };
+
+    const DEFAULT_PIN = "0228";
+
+    function playTone(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === "win") {
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(190, ctx.currentTime);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getAdminPin() { return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_PIN; }
+    function loadStudents() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS) || "{}"); }
+    function saveStudents(obj) { localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(obj)); }
+    function getCurrentStudentName() { return localStorage.getItem(STORAGE_KEYS.CURRENT_STUDENT) || ""; }
+
+    function getNowFormatted() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function createEmptyStudentRecord() {
+      return {
+        stars: 0,
+        streak: 1,
+        lastDate: new Date().toISOString().slice(0, 10),
+        lastActiveAt: getNowFormatted(),
+        stats: {
+          match: { correct: 0, total: 0 },
+          fill: { correct: 0, total: 0 },
+          reorder: { correct: 0, total: 0 }
+        },
+        history: []
+      };
+    }
+
+    function ensureStudent(name) {
+      const clean = (name || "").trim();
+      if (!clean) return null;
+      const students = loadStudents();
+      if (!students[clean]) {
+        students[clean] = createEmptyStudentRecord();
+      } else {
+        const today = new Date().toISOString().slice(0, 10);
+        if (students[clean].lastDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+          students[clean].streak = students[clean].lastDate === yesterday ? students[clean].streak + 1 : 1;
+          students[clean].lastDate = today;
+        }
+        students[clean].lastActiveAt = getNowFormatted();
+      }
+      saveStudents(students);
+      localStorage.setItem(STORAGE_KEYS.CURRENT_STUDENT, clean);
+      return clean;
+    }
+
+    function recordProgress(category, isCorrect, starEarned = 0, note = "") {
+      let name = getCurrentStudentName();
+      if (!name) name = ensureStudent("Зочин") || "Зочин";
+      const students = loadStudents();
+      if (!students[name]) students[name] = createEmptyStudentRecord();
+
+      const st = students[name];
+      st.stats[category].total += 1;
+      if (isCorrect) st.stats[category].correct += 1;
+      st.stars += starEarned;
+      st.lastActiveAt = getNowFormatted();
+
+      if (note) {
+        st.history.unshift(`${getNowFormatted().slice(11)} — ${note}`);
+        if (st.history.length > 8) st.history.pop();
+      }
+
+      saveStudents(students);
+      renderTopbar();
+    }
+
+    function formatStudentSummaryText(name, st) {
+      const s = st.stats || { match: { correct: 0, total: 0 }, fill: { correct: 0, total: 0 }, reorder: { correct: 0, total: 0 } };
+      const totalCorrect = s.match.correct + s.fill.correct + s.reorder.correct;
+      const totalTries = s.match.total + s.fill.total + s.reorder.total;
+      const acc = totalTries > 0 ? Math.round((totalCorrect / totalTries) * 100) : 0;
+      return [
+        `📘 8-р анги: Англи Хэлний Найз — Тайлан`,
+        `👤 Сурагч: ${name || "Зочин"}`,
+        `⭐ Оноо: ${st.stars} од | Зөв: ${totalCorrect}/${totalTries} (${acc}%)`,
+        `• Холбох: ${s.match.correct}/${s.match.total}`,
+        `• Үг нөхөх: ${s.fill.correct}/${s.fill.total}`,
+        `• Өгүүлбэр эвлүүлэх: ${s.reorder.correct}/${s.reorder.total}`,
+        `🕒 Хугацаа: ${st.lastActiveAt || getNowFormatted()}`
+      ].join("\n");
+    }
+
+    function renderSubmitBannerHtml() {
+      return `
+        <div class="submit-banner">
+          <div class="submit-banner-title">📤 Дасгалын үр дүнгээ багш руу илгээх</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-teal btn-sm" onclick="quickCopyAndOpenShare()">📋 Тайлан хуулах & Илгээх цонх</button>
+          </div>
+          <div class="feedback" id="inlineSubmitMsg" style="font-size:13px; margin-top:6px;"></div>
+        </div>
+      `;
+    }
+
+    function quickCopyAndOpenShare() {
+      const name = getCurrentStudentName() || "Зочин";
+      const students = loadStudents();
+      const st = students[name] || createEmptyStudentRecord();
+      const text = formatStudentSummaryText(name, st);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const msgEl = document.getElementById("inlineSubmitMsg");
+      if (msgEl) msgEl.textContent = "✅ Таны дүнгийн тайлан хуулагдлаа!";
+      openShareModal();
+    }
+
+    let state = {
+      view: "home",
+      g8Tab: "match",
+      matchTopic: "music",
+      matchLeft: [],
+      matchRight: [],
+      selectedLeftId: null,
+      selectedRightId: null,
+      matchedIds: [],
+      wrongPair: false,
+      fillIndex: 0,
+      fillAnswered: false,
+      fillChosen: null,
+      reorderIndex: 0,
+      reorderBank: [],
+      reorderChosenIndices: [],
+      reorderChecked: false,
+      reorderCorrect: false,
+      vocabIndex: 0,
+      adminUnlocked: false
+    };
+
+    function renderTopbar() {
+      const studentName = getCurrentStudentName();
+      const students = loadStudents();
+      const stats = studentName && students[studentName] ? students[studentName] : { stars: 0, streak: 0 };
+
+      document.getElementById("studentStatus").textContent = studentName
+        ? `Сурагч: ${studentName}`
+        : "Сурагч: Нэрээр нэвтрээгүй";
+      document.getElementById("streakBadge").textContent = `🔥 ${stats.streak}`;
+      document.getElementById("starsBadge").textContent = `⭐ ${stats.stars} од`;
+
+      const avatarBtn = document.getElementById("avatarBtn");
+      const savedAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR);
+      avatarBtn.innerHTML = savedAvatar ? `<img src="${savedAvatar}" alt="Avatar" />` : "🎓";
+    }
+
+    function goHome() {
+      state.view = "home";
+      renderMain();
+    }
+
+    function speakCurrent() {
+      if (state.view === "vocab8") speakText(G8_MUSIC_PHRASES[state.vocabIndex].en);
+      else if (state.view === "grade8") {
+        if (state.g8Tab === "fill") speakText(G8_FILL_BLANKS[state.fillIndex].speak);
+        if (state.g8Tab === "reorder") speakText(G8_REORDER_SENTENCES[state.reorderIndex].correct);
+      }
+    }
+
+    function openShareModal() {
+      const link = window.location.href;
+      document.getElementById("shareLinkInput").value = link;
+      document.getElementById("qrCodeImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(link)}`;
+
+      const name = getCurrentStudentName() || "Зочин";
+      const students = loadStudents();
+      const st = students[name] || createEmptyStudentRecord();
+      document.getElementById("myReportText").value = formatStudentSummaryText(name, st);
+      document.getElementById("shareFeedback").textContent = "";
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById("shareLinkInput");
+      navigator.clipboard?.writeText(input.value);
+      document.getElementById("shareFeedback").textContent = "✅ Холбоос хуулагдлаа!";
+    }
+
+    function copyMyReport() {
+      const txt = document.getElementById("myReportText").value;
+      navigator.clipboard?.writeText(txt);
+      document.getElementById("shareFeedback").textContent = "✅ Дүнгийн тайлан хуулагдлаа! Багш руугаа Paste хийж илгээгээрэй.";
+    }
+
+    function openGrade8(tab = "match") {
+      if (!getCurrentStudentName()) openLoginModal();
+      state.view = "grade8";
+      state.g8Tab = tab;
+      if (tab === "match") initMatchGame(state.matchTopic);
+      if (tab === "fill") initFillGame();
+      if (tab === "reorder") initReorderGame();
+      renderMain();
+    }
+
+    function initMatchGame(topic = "music") {
+      state.matchTopic = topic;
+      const source = topic === "music" ? G8_MUSIC_PHRASES : G8_GRAMMAR_MATCH;
+      const picked = [...source].sort(() => Math.random() - 0.5).slice(0, 6);
+      state.matchLeft = [...picked].sort(() => Math.random() - 0.5);
+      state.matchRight = [...picked].sort(() => Math.random() - 0.5);
+      state.selectedLeftId = null;
+      state.selectedRightId = null;
+      state.matchedIds = [];
+      state.wrongPair = false;
+    }
+
+    function selectMatchLeft(id) {
+      if (state.matchedIds.includes(id)) return;
+      state.wrongPair = false;
+      state.selectedLeftId = id;
+      speakText((state.matchTopic === "music" ? G8_MUSIC_PHRASES : G8_GRAMMAR_MATCH).find(x => x.id === id)?.en || "");
+      checkMatchPair();
+      renderMain();
+    }
+
+    function selectMatchRight(id) {
+      if (state.matchedIds.includes(id)) return;
+      state.wrongPair = false;
+      state.selectedRightId = id;
+      checkMatchPair();
+      renderMain();
+    }
+
+    function checkMatchPair() {
+      if (!state.selectedLeftId || !state.selectedRightId) return;
+      if (state.selectedLeftId === state.selectedRightId) {
+        state.matchedIds.push(state.selectedLeftId);
+        state.selectedLeftId = null;
+        state.selectedRightId = null;
+        playTone("win");
+        const finishedAll = state.matchedIds.length === state.matchLeft.length;
+        recordProgress(
+          "match",
+          true,
+          finishedAll ? 2 : 0,
+          finishedAll ? `Холбох (${state.matchTopic === "music" ? "Хөгжим" : "Quantifiers"}) дуусгав (+2⭐)` : ""
+        );
+      } else {
+        state.wrongPair = true;
+        playTone("err");
+        recordProgress("match", false, 0, "");
+        setTimeout(() => {
+          state.selectedLeftId = null;
+          state.selectedRightId = null;
+          state.wrongPair = false;
+          renderMain();
+        }, 650);
+      }
+    }
+
+    function initFillGame() {
+      state.fillAnswered = false;
+      state.fillChosen = null;
+    }
+
+    function chooseFillOption(opt) {
+      if (state.fillAnswered) return;
+      const q = G8_FILL_BLANKS[state.fillIndex];
+      state.fillAnswered = true;
+      state.fillChosen = opt;
+      const isOk = opt === q.blank;
+      if (isOk) {
+        playTone("win");
+        speakText(q.speak);
+        recordProgress("fill", true, 1, `Үг нөхөх #${state.fillIndex + 1} зөв (+1⭐)`);
+      } else {
+        playTone("err");
+        recordProgress("fill", false, 0, `Үг нөхөх #${state.fillIndex + 1} алдав ("${opt}")`);
+      }
+      renderMain();
+    }
+
+    function nextFillQuestion() {
+      state.fillIndex = (state.fillIndex + 1) % G8_FILL_BLANKS.length;
+      initFillGame();
+      renderMain();
+    }
+
+    function initReorderGame() {
+      const q = G8_REORDER_SENTENCES[state.reorderIndex];
+      state.reorderBank = [...q.words].sort(() => Math.random() - 0.5);
+      state.reorderChosenIndices = [];
+      state.reorderChecked = false;
+      state.reorderCorrect = false;
+    }
+
+    function toggleReorderWord(bankIdx) {
+      if (state.reorderChecked && state.reorderCorrect) return;
+      state.reorderChecked = false;
+      if (!state.reorderChosenIndices.includes(bankIdx)) {
+        state.reorderChosenIndices.push(bankIdx);
+      }
+      renderMain();
+    }
+
+    function removeChosenWord(posIdx) {
+      if (state.reorderChecked && state.reorderCorrect) return;
+      state.reorderChecked = false;
+      state.reorderChosenIndices.splice(posIdx, 1);
+      renderMain();
+    }
+
+    function checkReorderSentence() {
+      const q = G8_REORDER_SENTENCES[state.reorderIndex];
+      const built = state.reorderChosenIndices.map(i => state.reorderBank[i]).join(" ");
+      state.reorderChecked = true;
+      if (built === q.correct) {
+        state.reorderCorrect = true;
+        playTone("win");
+        speakText(q.correct);
+        recordProgress("reorder", true, 1, `Өгүүлбэр #${state.reorderIndex + 1} зөв (+1⭐)`);
+      } else {
+        state.reorderCorrect = false;
+        playTone("err");
+        recordProgress("reorder", false, 0, `Өгүүлбэр #${state.reorderIndex + 1} буруу дараалал`);
+      }
+      renderMain();
+    }
+
+    function nextReorderQuestion() {
+      state.reorderIndex = (state.reorderIndex + 1) % G8_REORDER_SENTENCES.length;
+      initReorderGame();
+      renderMain();
+    }
+
+    function renderMain() {
+      const main = document.getElementById("mainView");
+      const studentName = getCurrentStudentName();
+
+      if (state.view === "home") {
+        main.innerHTML = `
+          <div class="card">
+            <h1 class="hero-title">Сайн уу${studentName ? ", " + studentName : ""}! 👋</h1>
+            <p class="hero-desc">Хичээлийн анги болон дасгалын төрлөө сонгоод тоглоорой.</p>
+            <div class="grid">
+              <button class="cat-card grade8-highlight" onclick="openGrade8('match')">
+                <div class="cat-emoji">🎓🎧</div>
+                <div class="cat-name">8-р анги (Grade 8) — Music & Quantifiers</div>
+                <div class="cat-sub">Холбох • Үг нөхөх • Өгүүлбэр зөв дараалалд оруулах</div>
+              </button>
+
+              <button class="cat-card" onclick="state.view='vocab8'; state.vocabIndex=0; renderMain();">
+                <div class="cat-emoji">🎵</div>
+                <div class="cat-name">8-р анги: Шинэ үгс цээжлэх</div>
+                <div class="cat-sub">Music phrases (${G8_MUSIC_PHRASES.length} хэлц үг)</div>
+              </button>
+
+              <button class="cat-card" onclick="openGrade8('fill')">
+                <div class="cat-emoji">📝</div>
+                <div class="cat-name">Grammar: Quantifiers</div>
+                <div class="cat-sub">a lot of, many, much, some, any, a few, a little</div>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "vocab8") {
+        const item = G8_MUSIC_PHRASES[state.vocabIndex];
+        main.innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>🎵 8-р анги: Хөгжмийн хэлц үгс</strong>
+              <span style="font-size:13px; color:#64748b; font-weight:700;">${state.vocabIndex + 1} / ${G8_MUSIC_PHRASES.length}</span>
+            </div>
+            <div class="word-box">
+              <div class="word-emoji">${item.emoji}</div>
+              <div class="word-en">${item.en}</div>
+              <div class="word-mn">${item.mn}</div>
+            </div>
+            <button class="btn btn-primary" onclick="speakText('${item.en.replace(/'/g, "\\'")}')">🔊 Дуудлага сонсох</button>
+            <div class="row-actions">
+              <button class="btn btn-soft" style="flex:1" onclick="state.vocabIndex=(state.vocabIndex-1+G8_MUSIC_PHRASES.length)%G8_MUSIC_PHRASES.length; renderMain();">⬅️ Өмнөх</button>
+              <button class="btn btn-blue" style="flex:1" onclick="state.vocabIndex=(state.vocabIndex+1)%G8_MUSIC_PHRASES.length; renderMain();">Дараагийнх ➡️</button>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-soft" onclick="openGrade8('match')">🎮 Дасгал руу орох</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "grade8") {
+        let bodyHtml = "";
+
+        if (state.g8Tab === "match") {
+          const allDone = state.matchedIds.length === state.matchLeft.length;
+          bodyHtml = `
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <button class="btn btn-sm ${state.matchTopic === 'music' ? 'btn-blue' : 'btn-soft'}" onclick="initMatchGame('music'); renderMain();">🎵 Хөгжмийн хэлц үгс</button>
+              <button class="btn btn-sm ${state.matchTopic === 'grammar' ? 'btn-blue' : 'btn-soft'}" onclick="initMatchGame('grammar'); renderMain();">📘 Quantifiers дүрэм</button>
+            </div>
+            <p class="hero-desc" style="margin-bottom:8px;">Зүүн талын англи үгийг баруун талын зөв монгол утгатай нь дарж холбоно уу.</p>
+            <div class="match-grid">
+              <div class="match-col">
+                ${state.matchLeft.map(item => {
+                  const isMatched = state.matchedIds.includes(item.id);
+                  const isSelected = state.selectedLeftId === item.id;
+                  const cls = `match-item ${isMatched ? 'matched' : ''} ${isSelected ? (state.wrongPair ? 'wrong' : 'selected') : ''}`;
+                  return `<button class="${cls}" onclick="selectMatchLeft('${item.id}')">${item.en}</button>`;
+                }).join("")}
+              </div>
+              <div class="match-col">
+                ${state.matchRight.map(item => {
+                  const isMatched = state.matchedIds.includes(item.id);
+                  const isSelected = state.selectedRightId === item.id;
+                  const cls = `match-item ${isMatched ? 'matched' : ''} ${isSelected ? (state.wrongPair ? 'wrong' : 'selected') : ''}`;
+                  return `<button class="${cls}" onclick="selectMatchRight('${item.id}')">${item.mn}</button>`;
+                }).join("")}
+              </div>
+            </div>
+            <div class="feedback">
+              ${allDone ? "🎉 Бүгдийг зөв холболоо! +2 од авлаа!" : (state.wrongPair ? "❌ Буруу байна, дахин оролдоорой!" : "")}
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-primary" onclick="initMatchGame(state.matchTopic); renderMain();">🔄 Шинээр холих</button>
+            </div>
+            ${renderSubmitBannerHtml()}
+          `;
+        }
+
+        if (state.g8Tab === "fill") {
+          const q = G8_FILL_BLANKS[state.fillIndex];
+          const pct = Math.round(((state.fillIndex + 1) / G8_FILL_BLANKS.length) * 100);
+          const displaySentence = q.sentence.replace(
+            "___",
+            `<span class="blank-slot">${state.fillAnswered ? q.blank : "?"}</span>`
+          );
+
+          bodyHtml = `
+            <div class="grammar-tip">
+              <strong>Санамж:</strong> <b>Countable</b> (тоологдох): <i>many, a few, few</i> | <b>Uncountable</b> (тоологдохгүй): <i>much, a little, little</i> | <b>Хоёуланд нь:</b> <i>a lot of, lots of, some, any</i>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:#64748b; margin-bottom:4px;">
+              <span>Асуулт ${state.fillIndex + 1} / ${G8_FILL_BLANKS.length}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+
+            <div class="sentence-box">
+              <div class="sentence-text">${displaySentence}</div>
+              <div class="sentence-hint">💡 ${q.hint}</div>
+            </div>
+
+            <div class="options-grid">
+              ${q.options.map(opt => {
+                let cls = "opt-btn";
+                if (state.fillAnswered) {
+                  if (opt === q.blank) cls += " correct";
+                  else if (opt === state.fillChosen) cls += " wrong";
+                }
+                return `<button class="${cls}" onclick="chooseFillOption('${opt.replace(/'/g, "\\'")}')">${opt}</button>`;
+              }).join("")}
+            </div>
+
+            <div class="feedback">
+              ${state.fillAnswered ? (state.fillChosen === q.blank ? "✅ Зөв нөхлөө! +1 од" : `❌ Зөв хариулт нь: "${q.blank}"`) : ""}
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-blue" onclick="nextFillQuestion()">Дараагийн өгүүлбэр ➡️</button>
+            </div>
+            ${renderSubmitBannerHtml()}
+          `;
+        }
+
+        if (state.g8Tab === "reorder") {
+          const q = G8_REORDER_SENTENCES[state.reorderIndex];
+          const pct = Math.round(((state.reorderIndex + 1) / G8_REORDER_SENTENCES.length) * 100);
+
+          bodyHtml = `
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:#64748b; margin-bottom:4px;">
+              <span>Өгүүлбэр ${state.reorderIndex + 1} / ${G8_REORDER_SENTENCES.length}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+
+            <p style="text-align:center; font-weight:700; color:#334155; margin:6px 0 10px;">🇲🇳 "${q.mn}"</p>
+
+            <div class="answer-tray">
+              ${state.reorderChosenIndices.length === 0
+                ? `<span style="color:#94a3b8; font-size:13px;">Доорх үгс дээр дарж өгүүлбэр бүтээнэ үү...</span>`
+                : state.reorderChosenIndices.map((bankIdx, posIdx) =>
+                    `<button class="word-chip in-tray" onclick="removeChosenWord(${posIdx})">${state.reorderBank[bankIdx]}</button>`
+                  ).join("")}
+            </div>
+
+            <div class="word-bank">
+              ${state.reorderBank.map((word, idx) => {
+                const used = state.reorderChosenIndices.includes(idx);
+                return `<button class="word-chip ${used ? 'used' : ''}" onclick="toggleReorderWord(${idx})">${word}</button>`;
+              }).join("")}
+            </div>
+
+            <div class="feedback">
+              ${state.reorderChecked
+                ? (state.reorderCorrect ? "🎉 Маш сайн! Зөв дараалалд орууллаа! +1 од" : `❌ Дараалал буруу байна. Дахин шалгаарай!`)
+                : ""}
+            </div>
+
+            <div class="row-actions">
+              <button class="btn btn-soft" style="flex:1" onclick="initReorderGame(); renderMain();">Цэвэрлэх</button>
+              <button class="btn btn-primary" style="flex:1" onclick="checkReorderSentence()">Шалгах ✓</button>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-blue" onclick="nextReorderQuestion()">Дараагийн өгүүлбэр ➡️</button>
+            </div>
+            ${renderSubmitBannerHtml()}
+          `;
+        }
+
+        main.innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong style="font-size:17px;">🎓 8-р анги (Grade 8)</strong>
+              <button class="btn btn-soft btn-sm" onclick="goHome()">🏠 Буцах</button>
+            </div>
+            <div class="modes">
+              <button class="mode-btn ${state.g8Tab === 'match' ? 'active' : ''}" onclick="openGrade8('match')">🔗 Холбох</button>
+              <button class="mode-btn ${state.g8Tab === 'fill' ? 'active' : ''}" onclick="openGrade8('fill')">✏️ Үг нөхөх</button>
+              <button class="mode-btn ${state.g8Tab === 'reorder' ? 'active' : ''}" onclick="openGrade8('reorder')">🧩 Өгүүлбэр эвлүүлэх</button>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById("studentNameInput").value = getCurrentStudentName();
+      const students = loadStudents();
+      const names = Object.keys(students);
+      const wrap = document.getElementById("savedStudentsWrap");
+      wrap.innerHTML = names.length
+        ? `<div class="field"><label>Өмнө орсон сурагчид (энэ төхөөрөмж дээр)</label><div class="chip-list">${
+            names.map(n => `<button class="user-pill" onclick="quickLogin('${n.replace(/'/g, "\\'")}')">${n} (⭐ ${students[n].stars})</button>`).join("")
+          }</div></div>`
+        : "";
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    function quickLogin(name) {
+      ensureStudent(name);
+      closeModal("loginModal");
+      renderTopbar();
+      renderMain();
+    }
+
+    function loginStudent() {
+      const val = document.getElementById("studentNameInput").value.trim();
+      if (!val) return;
+      ensureStudent(val);
+      closeModal("loginModal");
+      renderTopbar();
+      renderMain();
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openAdminModal() {
+      if (state.adminUnlocked) {
+        renderAdminScoreboard();
+        document.getElementById("adminModal").classList.add("open");
+      } else {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinFeedback").textContent = "";
+        document.getElementById("pinModal").classList.add("open");
+        setTimeout(() => document.getElementById("pinInput").focus(), 100);
+      }
+    }
+
+    function verifyPin() {
+      if (document.getElementById("pinInput").value.trim() === getAdminPin()) {
+        state.adminUnlocked = true;
+        closeModal("pinModal");
+        renderAdminScoreboard();
+        document.getElementById("adminModal").classList.add("open");
+      } else {
+        document.getElementById("pinFeedback").textContent = "Нууц код буруу байна.";
+      }
+    }
+
+    function changeAdminCode() {
+      const nextCode = document.getElementById("newAdminCodeInput").value.trim();
+      if (!nextCode) return;
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, nextCode);
+      document.getElementById("newAdminCodeInput").value = "";
+      document.getElementById("codeSaveMsg").textContent = "✅ Шинэ код хадгалагдлаа!";
+    }
+
+    function saveAvatarImage() {
+      const file = document.getElementById("avatarFileInput").files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { localStorage.setItem(STORAGE_KEYS.AVATAR, e.target.result); renderTopbar(); };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAvatarImage() {
+      localStorage.removeItem(STORAGE_KEYS.AVATAR);
+      renderTopbar();
+    }
+
+    function clearAllStudentReports() {
+      if (!confirm("Бүх сурагчдын оноо болон тайлангийн түүхийг устгах уу?")) return;
+      localStorage.removeItem(STORAGE_KEYS.STUDENTS);
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_STUDENT);
+      renderTopbar();
+      renderAdminScoreboard();
+      renderMain();
+    }
+
+    function copyAllReports() {
+      const students = loadStudents();
+      const entries = Object.entries(students);
+      if (!entries.length) return;
+      const allText = entries.map(([name, st]) => formatStudentSummaryText(name, st)).join("\n--------------------\n");
+      navigator.clipboard?.writeText(allText);
+      document.getElementById("adminCopyMsg").textContent = "✅ Бүх сурагчийн тайлан хуулагдлаа!";
+    }
+
+    function renderAdminScoreboard() {
+      const students = loadStudents();
+      const entries = Object.entries(students).sort((a, b) => b[1].stars - a[1].stars);
+      const board = document.getElementById("adminScoreboard");
+      document.getElementById("adminCopyMsg").textContent = "";
+
+      if (!entries.length) {
+        board.innerHTML = "<p style='font-size:13px; color:#64748b;'>Энэ төхөөрөмж дээр тест хийсэн сурагчийн бүртгэл одоогоор алга байна.</p>";
+        return;
+      }
+
+      board.innerHTML = entries.map(([name, st], idx) => {
+        const s = st.stats || { match: { correct: 0, total: 0 }, fill: { correct: 0, total: 0 }, reorder: { correct: 0, total: 0 } };
+        const totalCorrect = s.match.correct + s.fill.correct + s.reorder.correct;
+        const totalTries = s.match.total + s.fill.total + s.reorder.total;
+        const accuracy = totalTries > 0 ? Math.round((totalCorrect / totalTries) * 100) : 0;
+
+        return `
+          <div class="report-card">
+            <div class="report-top">
+              <span class="report-name">${idx + 1}. ${name}</span>
+              <span class="report-score">⭐ ${st.stars} оноо (${accuracy}%)</span>
+            </div>
+            <div class="report-meta">
+              Сүүлд идэвхтэй: <b>${st.lastActiveAt || st.lastDate}</b> • Зөв: <b>${totalCorrect}/${totalTries}</b>
+            </div>
+            <div class="report-breakdown">
+              <div class="mini-stat">🔗 Холбох<strong>${s.match.correct}/${s.match.total}</strong></div>
+              <div class="mini-stat">✏️ Үг нөхөх<strong>${s.fill.correct}/${s.fill.total}</strong></div>
+              <div class="mini-stat">🧩 Өгүүлбэр<strong>${s.reorder.correct}/${s.reorder.total}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderTopbar();
+    renderMain();
+  </script>
+</body>
+</html>
